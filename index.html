@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SiKas - Sistem Informasi Kas Kelas XI RPL 2 untuk mengelola pembayaran kas siswa secara digital dan modern">
+  <title>SiKas | Kas Kelas XI RPL 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #07071a;
+      --surface: #0d0d22;
+      --card: rgba(255,255,255,0.03);
+      --card-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --primary-glow: rgba(124,58,237,0.28);
+      --secondary: #3b82f6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --sidebar-w: 258px;
+      --header-h: 62px;
+      --radius: 14px;
+      --radius-lg: 20px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;}
+    ::-webkit-scrollbar{width:5px;height:5px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.35);border-radius:4px;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(124,58,237,0.6);}
+
+    /* ===== PARTICLES BG ===== */
+    #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .particle{position:absolute;border-radius:50%;animation:drift linear infinite;opacity:0;}
+    @keyframes drift{
+      0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+      10%{opacity:1;}
+      90%{opacity:0.5;}
+      100%{transform:translateY(-100px) rotate(720deg);opacity:0;}
+    }
+
+    /* ===== LOGIN ===== */
+    #loginPage{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+      z-index:100;background:var(--bg);
+    }
+    .login-bg-blob{
+      position:absolute;border-radius:50%;filter:blur(80px);
+      animation:blobFloat ease-in-out infinite;pointer-events:none;
+    }
+    @keyframes blobFloat{
+      0%,100%{transform:translate(0,0) scale(1);}
+      33%{transform:translate(30px,-20px) scale(1.05);}
+      66%{transform:translate(-20px,25px) scale(0.97);}
+    }
+    .b1{width:520px;height:520px;background:radial-gradient(circle,rgba(124,58,237,0.18),transparent 70%);top:-80px;left:-80px;animation-duration:9s;}
+    .b2{width:420px;height:420px;background:radial-gradient(circle,rgba(59,130,246,0.14),transparent 70%);bottom:-60px;right:-60px;animation-duration:12s;animation-delay:-4s;}
+    .b3{width:300px;height:300px;background:radial-gradient(circle,rgba(6,182,212,0.10),transparent 70%);bottom:30%;left:40%;animation-duration:15s;animation-delay:-8s;}
+
+    .login-card{
+      position:relative;z-index:1;
+      background:rgba(13,13,34,0.85);backdrop-filter:blur(24px);
+      border:1px solid rgba(255,255,255,0.09);border-radius:var(--radius-lg);
+      padding:44px 48px;width:420px;
+      box-shadow:0 30px 60px rgba(0,0,0,0.55),0 0 0 1px rgba(124,58,237,0.12),inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .login-logo{text-align:center;margin-bottom:28px;}
+    .login-logo-icon{
+      width:68px;height:68px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      border-radius:18px;display:inline-flex;align-items:center;justify-content:center;
+      font-size:30px;margin-bottom:14px;
+      box-shadow:0 0 0 12px rgba(124,58,237,0.12),0 8px 30px rgba(124,58,237,0.4);
+      animation:iconPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes iconPulse{
+      0%,100%{box-shadow:0 0 0 12px rgba(124,58,237,0.12),0 8px 30px rgba(124,58,237,0.4);}
+      50%{box-shadow:0 0 0 18px rgba(124,58,237,0.07),0 8px 40px rgba(124,58,237,0.55);}
+    }
+    .login-logo h1{
+      font-size:26px;font-weight:900;
+      background:linear-gradient(135deg,#fff 40%,var(--primary-light));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .login-logo p{color:var(--text-dim);font-size:13px;margin-top:4px;}
+    .role-tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:10px;padding:4px;margin-bottom:22px;border:1px solid var(--border);}
+    .role-tab{
+      flex:1;padding:9px;text-align:center;border-radius:7px;cursor:pointer;
+      font-size:13px;font-weight:600;color:var(--text-muted);transition:all 0.2s;
+      display:flex;align-items:center;justify-content:center;gap:6px;
+    }
+    .role-tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 4px 12px var(--primary-glow);}
+    .form-group{margin-bottom:14px;}
+    .form-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:7px;}
+    .input-wrap{position:relative;}
+    .input-wrap input{
+      width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+      border-radius:9px;padding:12px 14px 12px 42px;color:var(--text);font-size:14px;
+      font-family:inherit;transition:all 0.2s;outline:none;
+    }
+    .input-wrap input:focus{border-color:var(--primary);background:rgba(124,58,237,0.07);box-shadow:0 0 0 3px var(--primary-glow);}
+    .input-wrap input::placeholder{color:var(--text-dim);}
+    .input-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:13px;}
+    .btn-login{
+      width:100%;padding:13px;margin-top:6px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;
+      cursor:pointer;font-family:inherit;transition:all 0.2s;position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+    }
+    .btn-login:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(124,58,237,0.45);}
+    .btn-login:active{transform:translateY(0);}
+    .login-err{
+      background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);
+      color:#fca5a5;border-radius:8px;padding:10px 14px;font-size:13px;
+      margin-bottom:14px;display:none;align-items:center;gap:8px;
+    }
+    .login-hint{text-align:center;margin-top:18px;color:var(--text-dim);font-size:12px;line-height:1.6;}
+    .login-hint code{background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:4px;color:var(--text-muted);font-family:monospace;}
+
+    /* ===== MAIN APP ===== */
+    #mainApp{display:none;height:100vh;position:relative;}
+
+    /* SIDEBAR */
+    #sidebar{
+      position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);
+      background:var(--surface);border-right:1px solid var(--border);
+      display:flex;flex-direction:column;z-index:50;
+    }
+    .sb-head{padding:22px 18px;border-bottom:1px solid var(--border);}
+    .sb-brand{display:flex;align-items:center;gap:11px;}
+    .brand-ico{
+      width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--secondary));
+      border-radius:11px;display:flex;align-items:center;justify-content:center;
+      font-size:19px;flex-shrink:0;box-shadow:0 4px 14px var(--primary-glow);
+    }
+    .brand-txt h2{font-size:18px;font-weight:900;background:linear-gradient(135deg,#fff,var(--primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .brand-txt p{font-size:11px;color:var(--text-dim);margin-top:2px;}
+    .sb-nav{flex:1;padding:14px 10px;overflow-y:auto;}
+    .nav-sec-lbl{font-size:10px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em;padding:0 8px;margin-bottom:5px;margin-top:8px;}
+    .nav-item{
+      display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;
+      cursor:pointer;transition:all 0.18s;color:var(--text-muted);font-size:13.5px;font-weight:500;
+      position:relative;margin-bottom:2px;user-select:none;
+    }
+    .nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+    .nav-item.active{background:rgba(124,58,237,0.14);color:var(--primary-light);}
+    .nav-item.active::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;background:var(--primary-light);border-radius:0 3px 3px 0;}
+    .nav-ico{width:18px;text-align:center;font-size:14px;flex-shrink:0;}
+    .nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:12px;min-width:20px;text-align:center;animation:badgePulse 2s ease-in-out infinite;}
+    @keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4);}50%{box-shadow:0 0 0 5px rgba(239,68,68,0);}}
+    .sb-foot{padding:14px 10px;border-top:1px solid var(--border);}
+    .user-info{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,0.04);}
+    .user-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;}
+    .user-nm{font-size:13px;font-weight:700;color:var(--text);}
+    .user-rl{font-size:11px;color:var(--text-dim);}
+    .btn-logout{background:none;border:none;color:var(--text-dim);cursor:pointer;padding:7px;border-radius:7px;transition:all 0.2s;margin-left:auto;font-size:14px;}
+    .btn-logout:hover{background:rgba(239,68,68,0.14);color:var(--danger);}
+
+    /* HEADER */
+    #header{
+      position:fixed;top:0;left:var(--sidebar-w);right:0;height:var(--header-h);
+      background:rgba(7,7,26,0.82);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      display:flex;align-items:center;padding:0 22px;z-index:40;gap:14px;
+    }
+    .hdr-bc{flex:1;}
+    .hdr-bc h3{font-size:16px;font-weight:800;color:var(--text);}
+    .hdr-bc p{font-size:12px;color:var(--text-dim);margin-top:1px;}
+    .hdr-actions{display:flex;align-items:center;gap:7px;}
+    .hdr-btn{
+      width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+      border-radius:9px;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;color:var(--text-muted);transition:all 0.2s;position:relative;font-size:14px;
+    }
+    .hdr-btn:hover{background:rgba(255,255,255,0.09);color:var(--text);}
+    .hdr-btn .hdot{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--danger);border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;}
+    .hdr-date{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:7px 13px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:7px;}
+
+    /* CONTENT */
+    #content{margin-left:var(--sidebar-w);margin-top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto;padding:22px 24px;}
+
+    /* VIEWS */
+    .view{display:none;animation:fadeUp 0.3s ease;}
+    .view.active{display:block;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+    /* PAGE HEADER */
+    .pg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+    .pg-title{font-size:22px;font-weight:900;color:var(--text);}
+    .pg-sub{font-size:12px;color:var(--text-dim);margin-top:3px;}
+
+    /* STAT CARDS */
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+    .stat-card{
+      background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+      padding:18px 20px;position:relative;overflow:hidden;transition:all 0.25s;cursor:default;
+    }
+    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+    .stat-card.c-purple::before{background:linear-gradient(90deg,var(--primary),var(--secondary));}
+    .stat-card.c-red::before{background:linear-gradient(90deg,var(--danger),#f87171);}
+    .stat-card.c-green::before{background:linear-gradient(90deg,var(--success),#34d399);}
+    .stat-card.c-orange::before{background:linear-gradient(90deg,var(--warning),#fcd34d);}
+    .stat-card.c-blue::before{background:linear-gradient(90deg,var(--secondary),var(--accent));}
+    .stat-card:hover{border-color:var(--border-hover);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.32);}
+    .stat-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+    .stat-lbl{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;}
+    .stat-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+    .si-purple{background:rgba(124,58,237,0.14);color:var(--primary-light);}
+    .si-red{background:rgba(239,68,68,0.14);color:var(--danger);}
+    .si-green{background:rgba(16,185,129,0.14);color:var(--success);}
+    .si-orange{background:rgba(245,158,11,0.14);color:var(--warning);}
+    .si-blue{background:rgba(59,130,246,0.14);color:var(--secondary);}
+    .stat-val{font-size:26px;font-weight:900;color:var(--text);line-height:1;margin-bottom:5px;}
+    .stat-sub{font-size:11.5px;color:var(--text-dim);}
+    .prog-bar{height:5px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin-top:10px;}
+    .prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width 1s cubic-bezier(0.34,1.56,0.64,1);}
+
+    /* CHARTS GRID */
+    .charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:20px;}
+    .chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+    .chart-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+    .chart-ttl{font-size:14px;font-weight:800;color:var(--text);}
+    .chart-sub{font-size:11px;color:var(--text-dim);margin-top:2px;}
+    .chart-badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;}
+    .cb-green{background:rgba(16,185,129,0.14);color:var(--success);}
+
+    /* TABLE */
+    .tbl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+    .tbl-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px;}
+    .tbl-ttl{font-size:14px;font-weight:800;color:var(--text);}
+    .tbl-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .srch-box{position:relative;}
+    .srch-box input{
+      background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:9px;
+      padding:8px 12px 8px 34px;color:var(--text);font-size:13px;width:190px;
+      outline:none;transition:all 0.2s;font-family:inherit;
+    }
+    .srch-box input:focus{border-color:var(--primary);width:220px;box-shadow:0 0 0 3px var(--primary-glow);}
+    .srch-box input::placeholder{color:var(--text-dim);}
+    .srch-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:12px;}
+    .sel-flt{
+      background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:9px;
+      padding:8px 11px;color:var(--text);font-size:13px;outline:none;font-family:inherit;cursor:pointer;
+    }
+    .tbl-scroll{overflow-x:auto;}
+    table{width:100%;border-collapse:collapse;}
+    thead th{
+      background:rgba(255,255,255,0.025);padding:9px 11px;text-align:left;
+      font-size:10.5px;font-weight:800;color:var(--text-dim);text-transform:uppercase;
+      letter-spacing:0.06em;border-bottom:1px solid var(--border);white-space:nowrap;
+    }
+    tbody tr{border-bottom:1px solid rgba(255,255,255,0.035);transition:background 0.15s;}
+    tbody tr:hover{background:rgba(255,255,255,0.025);}
+    tbody tr:last-child{border-bottom:none;}
+    tbody td{padding:9px 11px;font-size:13px;color:var(--text);white-space:nowrap;}
+    .tbl-foot{padding:11px 18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-dim);flex-wrap:wrap;gap:8px;}
+
+    /* STUDENT CELL */
+    .stu-cell{display:flex;align-items:center;gap:9px;}
+    .stu-ava{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+
+    /* PAYMENT BADGES */
+    .bw{display:inline-flex;align-items:center;justify-content:center;gap:3px;border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s;white-space:nowrap;border:1px solid transparent;min-width:52px;}
+    .bw-lunas{background:rgba(16,185,129,0.13);color:#34d399;border-color:rgba(16,185,129,0.2);}
+    .bw-lunas:hover{background:rgba(16,185,129,0.25);}
+    .bw-sebagian{background:rgba(245,158,11,0.13);color:#fbbf24;border-color:rgba(245,158,11,0.2);}
+    .bw-sebagian:hover{background:rgba(245,158,11,0.25);}
+    .bw-belum{background:rgba(239,68,68,0.10);color:#f87171;border-color:rgba(239,68,68,0.17);}
+    .bw-belum:hover{background:rgba(239,68,68,0.22);}
+    .val-bayar{font-weight:800;color:var(--success);}
+    .val-debt{font-weight:800;}
+    .val-debt.zero{color:var(--success);}
+    .val-debt.nonzero{color:var(--danger);}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;font-family:inherit;}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;}
+    .btn-primary:hover{box-shadow:0 6px 18px var(--primary-glow);transform:translateY(-1px);}
+    .btn-ghost{background:rgba(255,255,255,0.05);color:var(--text-muted);border:1px solid var(--border);}
+    .btn-ghost:hover{background:rgba(255,255,255,0.09);color:var(--text);}
+    .btn-success{background:rgba(16,185,129,0.13);color:var(--success);border:1px solid rgba(16,185,129,0.25);}
+    .btn-success:hover{background:rgba(16,185,129,0.24);}
+    .btn-danger-s{background:rgba(239,68,68,0.13);color:var(--danger);border:1px solid rgba(239,68,68,0.25);}
+    .btn-danger-s:hover{background:rgba(239,68,68,0.24);}
+    .btn-sm{padding:5px 10px;font-size:12px;}
+    .btn-xs{padding:4px 8px;font-size:11px;gap:4px;}
+
+    /* STATUS PILL */
+    .pill-lunas{font-size:11px;font-weight:700;color:var(--success);background:rgba(16,185,129,0.12);padding:3px 9px;border-radius:20px;}
+    .pill-menunggak{font-size:11px;font-weight:700;color:var(--danger);background:rgba(239,68,68,0.12);padding:3px 9px;border-radius:20px;}
+
+    /* NOTIF */
+    .notif-list{display:flex;flex-direction:column;gap:8px;}
+    .notif-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;transition:all 0.2s;}
+    .notif-item:hover{border-color:var(--border-hover);background:rgba(255,255,255,0.05);}
+    .notif-ava{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}
+    .notif-info{flex:1;min-width:0;}
+    .notif-nm{font-size:14px;font-weight:700;color:var(--text);}
+    .notif-det{font-size:12px;color:var(--text-dim);margin-top:2px;}
+    .notif-amt{font-size:15px;font-weight:900;color:var(--danger);}
+    .notif-weeks{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;}
+    .nw-chip{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;}
+    .nw-belum{background:rgba(239,68,68,0.12);color:#f87171;}
+    .nw-sebagian{background:rgba(245,158,11,0.12);color:#fbbf24;}
+
+    /* MODAL */
+    .modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center;}
+    .modal-ov.show{display:flex;}
+    .modal{background:#0f0f27;border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;width:460px;max-width:94vw;max-height:90vh;overflow-y:auto;animation:mIn 0.25s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 30px 60px rgba(0,0,0,0.6);}
+    @keyframes mIn{from{opacity:0;transform:scale(0.82) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+    .modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .modal-ttl{font-size:18px;font-weight:800;}
+    .modal-cls{width:32px;height:32px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all 0.2s;}
+    .modal-cls:hover{background:rgba(239,68,68,0.14);color:var(--danger);}
+    .m-lbl{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:7px;display:block;}
+    .m-input{
+      width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+      border-radius:9px;padding:11px 14px;color:var(--text);font-size:14px;
+      font-family:inherit;outline:none;transition:all 0.2s;margin-bottom:14px;
+    }
+    .m-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow);}
+    .modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;}
+    .del-warn{background:rgba(239,68,68,0.09);border:1px solid rgba(239,68,68,0.2);border-radius:9px;padding:12px 14px;font-size:13px;color:#fca5a5;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;}
+    .edit-weeks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px;}
+    .ewc{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:9px;padding:10px 8px;text-align:center;}
+    .ewc select{background:rgba(255,255,255,0.07);border:1px solid var(--border);border-radius:6px;padding:5px 4px;color:var(--text);font-size:12px;width:100%;font-family:inherit;outline:none;cursor:pointer;}
+
+    /* RIWAYAT */
+    .rw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+    /* EMPTY */
+    .empty-st{padding:55px 20px;text-align:center;color:var(--text-dim);}
+    .empty-st i{font-size:38px;margin-bottom:14px;display:block;}
+
+    /* TOAST */
+    #toasts{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+    .toast{display:flex;align-items:center;gap:10px;background:#0f0f27;border:1px solid var(--border);border-radius:11px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,0.45);animation:toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);min-width:240px;pointer-events:all;}
+    @keyframes toastIn{from{opacity:0;transform:translateX(110%);}to{opacity:1;transform:translateX(0);}}
+    @keyframes toastOut{from{opacity:1;transform:translateX(0);}to{opacity:0;transform:translateX(110%);}}
+    .toast.t-success{border-left:3px solid var(--success);}
+    .toast.t-error{border-left:3px solid var(--danger);}
+    .toast.t-info{border-left:3px solid var(--primary-light);}
+    .toast.t-warning{border-left:3px solid var(--warning);}
+    .ti-s{color:var(--success);}
+    .ti-e{color:var(--danger);}
+    .ti-i{color:var(--primary-light);}
+    .ti-w{color:var(--warning);}
+
+    /* PROGRESS RING */
+    .prog-ring{position:relative;width:56px;height:56px;}
+    .prog-ring svg{transform:rotate(-90deg);}
+    .prog-ring .ring-bg{fill:none;stroke:rgba(255,255,255,0.07);}
+    .prog-ring .ring-fill{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1s ease;}
+    .prog-ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+
+    /* TOP DEBTORS */
+    .debtor-list{display:flex;flex-direction:column;gap:10px;padding:14px 18px;}
+    .debtor-row{display:flex;align-items:center;gap:12px;}
+    .debtor-rank{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+    .debtor-prog{flex:1;min-width:0;}
+    .debtor-row-top{display:flex;justify-content:space-between;margin-bottom:5px;}
+    .debtor-nm{font-size:13px;font-weight:700;}
+    .debtor-amt{font-size:13px;font-weight:800;}
+
+    /* RESPONSIVE */
+    @media(max-width:1200px){.stats-grid{grid-template-columns:repeat(2,1fr);}.charts-grid{grid-template-columns:1fr;}}
+    @media(max-width:900px){.rw-grid{grid-template-columns:1fr;}}
+    @media(max-width:768px){
+      #sidebar{transform:translateX(-100%);}#sidebar.open{transform:translateX(0);}
+      #header{left:0;}#content{margin-left:0;}
+      .stats-grid{grid-template-columns:1fr 1fr;}
+    }
+
+    /* PRINT */
+    @media print{
+      #loginPage{display:none!important;}#sidebar{display:none!important;}
+      #header{display:none!important;}#content{margin:0!important;padding:0!important;}
+      body{overflow:visible!important;}
+      .view{display:block!important;}
+      #view-dashboard{display:none!important;}
+      #view-notifikasi{display:none!important;}
+      #view-riwayat{display:none!important;}
+      #view-kelola{display:none!important;}
+      #view-data{display:block!important;}
+      .btn,.hdr-btn,.btn-login{display:none!important;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- ============================== LOGIN ============================== -->
+<div id="loginPage">
+  <div class="login-bg-blob b1"></div>
+  <div class="login-bg-blob b2"></div>
+  <div class="login-bg-blob b3"></div>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">💰</div>
+      <h1>SiKas</h1>
+      <p>Sistem Informasi Kas Kelas XI RPL 2</p>
+    </div>
+
+    <div class="role-tabs">
+      <div class="role-tab active" id="tabAdmin" onclick="setRole('admin')">
+        <i class="fas fa-shield-halved"></i> Admin
+      </div>
+      <div class="role-tab" id="tabBendahara" onclick="setRole('bendahara')">
+        <i class="fas fa-wallet"></i> Bendahara
+      </div>
+    </div>
+
+    <div class="login-err" id="loginErr">
+      <i class="fas fa-circle-exclamation"></i>
+      <span>Username atau password salah. Coba lagi!</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <div class="input-wrap">
+        <i class="fas fa-user input-ico"></i>
+        <input type="text" id="lgUser" placeholder="Masukkan username" autocomplete="off">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-wrap">
+        <i class="fas fa-lock input-ico"></i>
+        <input type="password" id="lgPass" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="doLogin()">
+      <i class="fas fa-right-to-bracket"></i> Masuk ke SiKas
+    </button>
+
+    <div class="login-hint" id="lgHint">
+      Admin: <code>admin</code> / <code>admin123</code><br>
+      Bendahara: <code>bendahara</code> / <code>kas2026</code>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== MAIN APP ============================== -->
+<div id="mainApp">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sb-head">
+      <div class="sb-brand">
+        <div class="brand-ico">💰</div>
+        <div class="brand-txt">
+          <h2>SiKas</h2>
+          <p>XI RPL 2 · 2025/2026</p>
+        </div>
+      </div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-sec-lbl">Menu Utama</div>
+      <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard')">
+        <span class="nav-ico"><i class="fas fa-chart-pie"></i></span> Dashboard
+      </div>
+      <div class="nav-item" id="nav-data" onclick="showView('data')">
+        <span class="nav-ico"><i class="fas fa-table-list"></i></span> Data Siswa
+      </div>
+      <div class="nav-item" id="nav-notifikasi" onclick="showView('notifikasi')">
+        <span class="nav-ico"><i class="fas fa-bell"></i></span> Notifikasi Tunggakan
+        <span class="nav-badge" id="navBadge">0</span>
+      </div>
+      <div class="nav-item" id="nav-riwayat" onclick="showView('riwayat')">
+        <span class="nav-ico"><i class="fas fa-clock-rotate-left"></i></span> Riwayat
+      </div>
+      <div id="sec-admin">
+        <div class="nav-sec-lbl" style="margin-top:12px">Administrasi</div>
+        <div class="nav-item" id="nav-kelola" onclick="showView('kelola')">
+          <span class="nav-ico"><i class="fas fa-users-gear"></i></span> Kelola Siswa
+        </div>
+      </div>
+    </div>
+    <div class="sb-foot">
+      <div class="user-info">
+        <div class="user-ava" id="uAva">A</div>
+        <div style="flex:1;min-width:0">
+          <div class="user-nm" id="uName">Admin</div>
+          <div class="user-rl" id="uRole">Administrator</div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" title="Keluar">
+          <i class="fas fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="hdr-bc">
+      <h3 id="hTitle">Dashboard</h3>
+      <p id="hSub">Ringkasan kas kelas XI RPL 2</p>
+    </div>
+    <div class="hdr-actions">
+      <div class="hdr-date"><i class="fas fa-calendar-days"></i><span id="hDate">—</span></div>
+      <div class="hdr-btn" onclick="showView('notifikasi')" title="Notifikasi Tunggakan">
+        <i class="fas fa-bell"></i>
+        <span class="hdot" id="hDot">0</span>
+      </div>
+      <div class="hdr-btn" onclick="exportCSV()" title="Export CSV">
+        <i class="fas fa-file-csv"></i>
+      </div>
+      <div class="hdr-btn" onclick="printPage()" title="Print / PDF">
+        <i class="fas fa-print"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main id="content">
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="view active" id="view-dashboard">
+      <div class="pg-head">
+        <div>
+          <div class="pg-title">📊 Dashboard Kas</div>
+          <div class="pg-sub">Pantau pemasukan dan tunggakan kelas XI RPL 2 secara real-time</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+          <button class="btn btn-ghost" onclick="printPage()"><i class="fas fa-print"></i> Cetak</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card c-purple">
+          <div class="stat-hdr">
+            <div class="stat-lbl">Total Pemasukan</div>
+            <div class="stat-ico si-purple"><i class="fas fa-money-bill-wave"></i></div>
+          </div>
+          <div class="stat-val" id="d-pemasukan">Rp0</div>
+          <div class="stat-sub">dari kewajiban <strong>Rp2.800.000</strong></div>
+          <div class="prog-bar"><div class="prog-fill" id="d-prog-p" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card c-red">
+          <div class="stat-hdr">
+            <div class="stat-lbl">Total Tunggakan</div>
+            <div class="stat-ico si-red"><i class="fas fa-triangle-exclamation"></i></div>
+          </div>
+          <div class="stat-val" id="d-tunggakan">Rp0</div>
+          <div class="stat-sub" id="d-tunggakan-sub">— siswa menunggak</div>
+        </div>
+        <div class="stat-card c-green">
+          <div class="stat-hdr">
+            <div class="stat-lbl">Siswa Lunas Semua</div>
+            <div class="stat-ico si-green"><i class="fas fa-user-check"></i></div>
+          </div>
+          <div class="stat-val" id="d-lunas">0</div>
+          <div class="stat-sub">dari <strong id="d-total-sis">35</strong> siswa terdaftar</div>
+        </div>
+        <div class="stat-card c-orange">
+          <div class="stat-hdr">
+            <div class="stat-lbl">Persentase Bayar</div>
+            <div class="stat-ico si-orange"><i class="fas fa-percent"></i></div>
+          </div>
+          <div class="stat-val" id="d-persen">0%</div>
+          <div class="stat-sub">Target pencapaian 100%</div>
+          <div class="prog-bar"><div class="prog-fill" id="d-prog-s" style="width:0%;background:linear-gradient(90deg,var(--warning),#fcd34d)"></div></div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-hdr">
+            <div>
+              <div class="chart-ttl">📈 Pemasukan Per Minggu</div>
+              <div class="chart-sub">Total kas terkumpul setiap minggu</div>
+            </div>
+            <span class="chart-badge cb-green">8 Minggu</span>
+          </div>
+          <canvas id="cWeekly" height="215"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-hdr">
+            <div>
+              <div class="chart-ttl">🍩 Status Pembayaran</div>
+              <div class="chart-sub">Distribusi seluruh transaksi</div>
+            </div>
+          </div>
+          <canvas id="cDonut" height="185"></canvas>
+          <div id="donutLeg" style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12px"></div>
+        </div>
+      </div>
+
+      <!-- TOP DEBTORS -->
+      <div class="tbl-card">
+        <div class="tbl-head">
+          <div class="tbl-ttl">⚠️ Tunggakan Tertinggi (Top 5)</div>
+        </div>
+        <div class="debtor-list" id="topDebtors"></div>
+      </div>
+    </div>
+
+    <!-- ============ DATA SISWA ============ -->
+    <div class="view" id="view-data">
+      <div class="pg-head">
+        <div>
+          <div class="pg-title">📋 Data Siswa</div>
+          <div class="pg-sub">Daftar lengkap pembayaran kas — klik badge untuk ubah status</div>
+        </div>
+      </div>
+      <div class="tbl-card">
+        <div class="tbl-head">
+          <div class="tbl-ttl">Tabel Pembayaran Kas (8 Minggu)</div>
+          <div class="tbl-acts">
+            <div class="srch-box">
+              <i class="fas fa-search srch-ico"></i>
+              <input type="text" id="srchData" placeholder="Cari nama siswa..." oninput="renderData()">
+            </div>
+            <select class="sel-flt" id="fltData" onchange="renderData()">
+              <option value="">Semua Siswa</option>
+              <option value="lunas">Lunas Semua</option>
+              <option value="menunggak">Ada Tunggakan</option>
+            </select>
+            <button class="btn btn-ghost" onclick="exportCSV()"><i class="fas fa-download"></i> Export</button>
+          </div>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th style="text-align:center">M1</th>
+                <th style="text-align:center">M2</th>
+                <th style="text-align:center">M3</th>
+                <th style="text-align:center">M4</th>
+                <th style="text-align:center">M5</th>
+                <th style="text-align:center">M6</th>
+                <th style="text-align:center">M7</th>
+                <th style="text-align:center">M8</th>
+                <th>Total Bayar</th>
+                <th>Tunggakan</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tBody"></tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span id="tblInfo">Menampilkan 35 siswa</span>
+          <div style="display:flex;gap:14px">
+            <span style="color:var(--success)">✅ Lunas = Rp10.000</span>
+            <span style="color:var(--warning)">💰 Sebagian = Rp5.000</span>
+            <span style="color:var(--danger)">⏳ Belum = Rp0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY ROW -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px">
+        <div class="stat-card c-purple">
+          <div class="stat-hdr"><div class="stat-lbl">Total Pemasukan</div><div class="stat-ico si-purple"><i class="fas fa-sack-dollar"></i></div></div>
+          <div class="stat-val" id="s2-p">Rp0</div>
+          <div class="stat-sub">Terkumpul dari seluruh siswa</div>
+        </div>
+        <div class="stat-card c-red">
+          <div class="stat-hdr"><div class="stat-lbl">Total Tunggakan</div><div class="stat-ico si-red"><i class="fas fa-triangle-exclamation"></i></div></div>
+          <div class="stat-val" id="s2-t">Rp0</div>
+          <div class="stat-sub">Masih perlu dilunasi</div>
+        </div>
+        <div class="stat-card c-green">
+          <div class="stat-hdr"><div class="stat-lbl">Siswa Lunas Penuh</div><div class="stat-ico si-green"><i class="fas fa-circle-check"></i></div></div>
+          <div class="stat-val" id="s2-l">0 siswa</div>
+          <div class="stat-sub">Lunas 8 minggu penuh</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ NOTIFIKASI ============ -->
+    <div class="view" id="view-notifikasi">
+      <div class="pg-head">
+        <div>
+          <div class="pg-title">🔔 Notifikasi Tunggakan</div>
+          <div class="pg-sub">Daftar siswa yang belum melunasi kewajiban kas</div>
+        </div>
+      </div>
+      <div class="tbl-card">
+        <div class="tbl-head">
+          <div class="tbl-ttl">Siswa Dengan Tunggakan</div>
+          <span id="nCount" style="font-size:12px;color:var(--text-dim)">Memuat...</span>
+        </div>
+        <div style="padding:16px">
+          <div class="notif-list" id="nList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RIWAYAT ============ -->
+    <div class="view" id="view-riwayat">
+      <div class="pg-head">
+        <div>
+          <div class="pg-title">📜 Riwayat Transaksi</div>
+          <div class="pg-sub">Ringkasan dan tren pembayaran kas per minggu</div>
+        </div>
+      </div>
+      <div class="rw-grid">
+        <div class="tbl-card">
+          <div class="tbl-head"><div class="tbl-ttl">Ringkasan Per Minggu</div></div>
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Minggu</th>
+                  <th>Terkumpul</th>
+                  <th>✅ Lunas</th>
+                  <th>💰 Sebagian</th>
+                  <th>⏳ Belum</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody id="rwBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-foot" id="rwFoot"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-hdr">
+            <div><div class="chart-ttl">📊 Tren Pemasukan Kas</div><div class="chart-sub">Per minggu & kumulatif</div></div>
+          </div>
+          <canvas id="cLine" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ KELOLA ============ -->
+    <div class="view" id="view-kelola">
+      <div class="pg-head">
+        <div>
+          <div class="pg-title">👥 Kelola Siswa</div>
+          <div class="pg-sub">Tambah, edit, atau hapus data siswa dan status pembayaran</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAdd()"><i class="fas fa-plus"></i> Tambah Siswa</button>
+      </div>
+      <div class="tbl-card">
+        <div class="tbl-head">
+          <div class="tbl-ttl">Daftar Siswa (<span id="kCount">35</span>)</div>
+          <div class="srch-box">
+            <i class="fas fa-search srch-ico"></i>
+            <input type="text" id="srchKelola" placeholder="Cari siswa..." oninput="renderKelola()">
+          </div>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th>Total Bayar</th>
+                <th>Tunggakan</th>
+                <th>Progress</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="kBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- ADD -->
+<div class="modal-ov" id="mAdd">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-ttl">➕ Tambah Siswa Baru</div>
+      <div class="modal-cls" onclick="closeM('mAdd')">✕</div>
+    </div>
+    <label class="m-lbl">Nama Lengkap Siswa</label>
+    <input class="m-input" type="text" id="addName" placeholder="Contoh: Ahmad Fauzi Ramdhani">
+    <p style="font-size:12px;color:var(--text-dim)">Status pembayaran seluruh minggu akan diset <strong style="color:var(--warning)">Belum Bayar</strong> secara default. Dapat diubah melalui menu Edit.</p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeM('mAdd')">Batal</button>
+      <button class="btn btn-primary" onclick="addStu()"><i class="fas fa-floppy-disk"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT -->
+<div class="modal-ov" id="mEdit">
+  <div class="modal" style="width:520px">
+    <div class="modal-hdr">
+      <div class="modal-ttl">✏️ Edit Data Siswa</div>
+      <div class="modal-cls" onclick="closeM('mEdit')">✕</div>
+    </div>
+    <label class="m-lbl">Nama Lengkap</label>
+    <input class="m-input" type="text" id="editName" placeholder="Nama siswa">
+    <label class="m-lbl">Status Pembayaran Per Minggu</label>
+    <div class="edit-weeks-grid" id="editWGrid"></div>
+    <input type="hidden" id="editId">
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeM('mEdit')">Batal</button>
+      <button class="btn btn-primary" onclick="saveEdit()"><i class="fas fa-floppy-disk"></i> Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE -->
+<div class="modal-ov" id="mDel">
+  <div class="modal" style="width:400px">
+    <div class="modal-hdr">
+      <div class="modal-ttl" style="color:var(--danger)">🗑️ Hapus Siswa</div>
+      <div class="modal-cls" onclick="closeM('mDel')">✕</div>
+    </div>
+    <div class="del-warn">
+      <i class="fas fa-triangle-exclamation" style="flex-shrink:0;margin-top:1px"></i>
+      <span>Data yang dihapus <strong>tidak dapat dikembalikan</strong>. Pastikan Anda yakin sebelum melanjutkan.</span>
+    </div>
+    <p style="font-size:14px;color:var(--text-muted)">Hapus data siswa: <strong id="delName" style="color:var(--text)"></strong>?</p>
+    <input type="hidden" id="delId">
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeM('mDel')">Batal</button>
+      <button class="btn btn-danger-s" onclick="confirmDel()"><i class="fas fa-trash"></i> Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<!-- ============================================================ SCRIPT ============================================================ -->
+<script>
+// ──────── DATA ────────
+const WFEE = 10000, NWEEKS = 8;
+
+const DEFAULT_STUDENTS = [
+  {id:1,name:"Aditya Pratama",weeks:["lunas","lunas","lunas","lunas","lunas","lunas","lunas","lunas"]},
+  {id:2,name:"Bagas Firmansyah",weeks:["lunas","belum","lunas","sebagian","lunas","belum","lunas","lunas"]},
+  {id:3,name:"Cahya Nugroho",weeks:["belum","lunas","lunas","lunas","sebagian","lunas","belum","lunas"]},
+  {id:4,name:"Daffa Rizky",weeks:["lunas","lunas","belum","lunas","lunas","lunas","sebagian","lunas"]},
+  {id:5,name:"Eka Saputra",weeks:["sebagian","lunas","lunas","belum","lunas","lunas","lunas","sebagian"]},
+  {id:6,name:"Fajar Hidayat",weeks:["lunas","lunas","lunas","lunas","belum","lunas","lunas","lunas"]},
+  {id:7,name:"Galih Wicaksono",weeks:["belum","belum","lunas","lunas","lunas","sebagian","lunas","lunas"]},
+  {id:8,name:"Hendra Kusuma",weeks:["lunas","lunas","sebagian","lunas","lunas","lunas","lunas","lunas"]},
+  {id:9,name:"Irfan Maulana",weeks:["lunas","sebagian","lunas","belum","belum","lunas","sebagian","lunas"]},
+  {id:10,name:"Joko Santoso",weeks:["lunas","lunas","lunas","lunas","lunas","lunas","lunas","belum"]},
+  {id:11,name:"Kevin Ananda",weeks:["lunas","lunas","lunas","lunas","lunas","lunas","lunas","lunas"]},
+  {id:12,name:"Lukman Hakim",weeks:["belum","lunas","sebagian","lunas","belum","lunas","lunas","sebagian"]},
+  {id:13,name:"Muhammad Farhan",weeks:["lunas","lunas","lunas","sebagian","lunas","belum","lunas","lunas"]},
+  {id:14,name:"Naufal Arif",weeks:["lunas","belum","lunas","lunas","lunas","lunas","belum","lunas"]},
+  {id:15,name:"Okta Riyadi",weeks:["sebagian","lunas","belum","lunas","lunas","lunas","lunas","lunas"]},
+  {id:16,name:"Pandu Setiawan",weeks:["lunas","lunas","lunas","lunas","sebagian","lunas","lunas","belum"]},
+  {id:17,name:"Raka Pratama",weeks:["lunas","lunas","belum","belum","lunas","lunas","lunas","lunas"]},
+  {id:18,name:"Satria Darmawan",weeks:["belum","lunas","lunas","lunas","lunas","sebagian","belum","lunas"]},
+  {id:19,name:"Taufiq Rahman",weeks:["lunas","lunas","lunas","lunas","lunas","lunas","lunas","lunas"]},
+  {id:20,name:"Umar Siddiq",weeks:["lunas","sebagian","lunas","lunas","belum","lunas","lunas","sebagian"]},
+  {id:21,name:"Vino Kurniawan",weeks:["belum","lunas","lunas","sebagian","lunas","lunas","lunas","belum"]},
+  {id:22,name:"Wahyu Putra",weeks:["lunas","lunas","lunas","lunas","lunas","belum","sebagian","lunas"]},
+  {id:23,name:"Yusuf Abdillah",weeks:["lunas","belum","sebagian","lunas","lunas","lunas","lunas","lunas"]},
+  {id:24,name:"Zaky Ramadan",weeks:["lunas","lunas","lunas","belum","sebagian","lunas","belum","lunas"]},
+  {id:25,name:"Aldi Prasetyo",weeks:["lunas","lunas","belum","lunas","lunas","sebagian","lunas","lunas"]},
+  {id:26,name:"Bima Ardianto",weeks:["sebagian","belum","lunas","lunas","lunas","lunas","lunas","belum"]},
+  {id:27,name:"Candra Wijaya",weeks:["lunas","lunas","lunas","lunas","belum","lunas","sebagian","lunas"]},
+  {id:28,name:"Dimas Ferdiansyah",weeks:["lunas","lunas","sebagian","belum","lunas","lunas","lunas","lunas"]},
+  {id:29,name:"Erlangga Putra",weeks:["belum","lunas","lunas","lunas","lunas","belum","lunas","sebagian"]},
+  {id:30,name:"Farel Nasywa",weeks:["lunas","lunas","lunas","sebagian","lunas","lunas","belum","lunas"]},
+  {id:31,name:"Ghozali Akbar",weeks:["lunas","sebagian","belum","lunas","lunas","lunas","lunas","lunas"]},
+  {id:32,name:"Hafiz Mubarok",weeks:["lunas","lunas","lunas","lunas","sebagian","belum","lunas","lunas"]},
+  {id:33,name:"Ivan Firmando",weeks:["belum","lunas","lunas","lunas","lunas","lunas","sebagian","belum"]},
+  {id:34,name:"Junaidi Hasan",weeks:["lunas","lunas","lunas","belum","lunas","sebagian","lunas","lunas"]},
+  {id:35,name:"Keanu Raffi",weeks:["lunas","lunas","sebagian","lunas","belum","lunas","lunas","lunas"]},
+];
+
+// ──────── STATE ────────
+let role = 'admin', students = [], cW = null, cD = null, cL = null;
+
+const COLORS = ['#7c3aed','#3b82f6','#06b6d4','#10b981','#f59e0b','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316'];
+const CREDS = {
+  admin:     {u:'admin',     p:'admin123', name:'Administrator',    role:'Admin Kelas'},
+  bendahara: {u:'bendahara', p:'kas2026',  name:'Bendahara Kelas',  role:'Bendahara XI RPL 2'},
+};
+
+// ──────── INIT ────────
+(function init(){
+  spawnParticles();
+  document.getElementById('hDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const saved = localStorage.getItem('sikas_v2');
+  students = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+})();
+
+function spawnParticles(){
+  const c = document.getElementById('particles');
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random()*4+2;
+    const hue = Math.random()>0.5 ? 260 : 220;
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:hsl(${hue},70%,65%);animation-duration:${8+Math.random()*14}s;animation-delay:${-Math.random()*20}s;`;
+    c.appendChild(p);
+  }
+}
+
+// ──────── AUTH ────────
+function setRole(r){
+  role = r;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab'+r.charAt(0).toUpperCase()+r.slice(1)).classList.add('active');
+  document.getElementById('loginErr').style.display='none';
+}
+
+function doLogin(){
+  const u=document.getElementById('lgUser').value.trim();
+  const p=document.getElementById('lgPass').value;
+  const c=CREDS[role];
+  if(u===c.u&&p===c.p){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    document.getElementById('uName').textContent=c.name;
+    document.getElementById('uRole').textContent=c.role;
+    document.getElementById('uAva').textContent=c.name.charAt(0);
+    if(role==='bendahara') document.getElementById('sec-admin').style.display='none';
+    else document.getElementById('sec-admin').style.display='block';
+    updateBadges();
+    showView('dashboard');
+    toast('Selamat datang, '+c.name+'! 👋','success');
+  } else {
+    document.getElementById('loginErr').style.display='flex';
+    document.getElementById('lgPass').value='';
+    document.getElementById('lgPass').focus();
+  }
+}
+
+function doLogout(){
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('mainApp').style.display='none';
+  document.getElementById('lgUser').value='';
+  document.getElementById('lgPass').value='';
+  document.getElementById('loginErr').style.display='none';
+  [cW,cD,cL].forEach(c=>{if(c){c.destroy();}});
+  cW=cD=cL=null;
+}
+
+// ──────── NAVIGATION ────────
+const VIEW_META = {
+  dashboard:  ['Dashboard','Ringkasan kas kelas XI RPL 2'],
+  data:       ['Data Siswa','Daftar lengkap pembayaran kas (klik badge untuk ubah status)'],
+  notifikasi: ['Notifikasi Tunggakan','Siswa yang belum melunasi kewajiban kas'],
+  riwayat:    ['Riwayat Transaksi','Tren dan ringkasan pembayaran per minggu'],
+  kelola:     ['Kelola Siswa','Tambah, edit, dan hapus data siswa'],
+};
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  const nav=document.getElementById('nav-'+v);
+  if(nav) nav.classList.add('active');
+  const m=VIEW_META[v]||['',''];
+  document.getElementById('hTitle').textContent=m[0];
+  document.getElementById('hSub').textContent=m[1];
+  // Render
+  if(v==='dashboard')  renderDash();
+  if(v==='data')       renderData();
+  if(v==='notifikasi') renderNotif();
+  if(v==='riwayat')    renderRiwayat();
+  if(v==='kelola')     renderKelola();
+}
+
+// ──────── CALC ────────
+const pv = w => w==='lunas'?10000:w==='sebagian'?5000:0;
+const stu_total  = s => s.weeks.reduce((a,w)=>a+pv(w),0);
+const stu_debt   = s => NWEEKS*WFEE - stu_total(s);
+const stu_full   = s => s.weeks.every(w=>w==='lunas');
+const ava_color  = s => COLORS[s.id%COLORS.length];
+const ava_init   = s => s.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+function getTotals(){
+  let pay=0,debt=0,lunas=0,menunggak=0;
+  students.forEach(s=>{
+    const t=stu_total(s),d=stu_debt(s);
+    pay+=t; debt+=d;
+    if(stu_full(s)) lunas++; else menunggak++;
+  });
+  return {pay,debt,lunas,menunggak};
+}
+
+function getWeekly(){
+  return Array.from({length:NWEEKS},(_,wi)=>students.reduce((s,stu)=>s+pv(stu.weeks[wi]),0));
+}
+
+function getStatusCounts(){
+  let l=0,sb=0,bl=0;
+  students.forEach(s=>s.weeks.forEach(w=>{if(w==='lunas')l++;else if(w==='sebagian')sb++;else bl++;}));
+  return{l,sb,bl};
+}
+
+// ──────── DASHBOARD ────────
+function renderDash(){
+  const {pay,debt,lunas,menunggak}=getTotals();
+  const pct=(pay/(students.length*NWEEKS*WFEE)*100);
+
+  animVal('d-pemasukan',pay,true);
+  animVal('d-tunggakan',debt,true);
+  document.getElementById('d-lunas').textContent=lunas;
+  document.getElementById('d-persen').textContent=pct.toFixed(1)+'%';
+  document.getElementById('d-tunggakan-sub').textContent=menunggak+' siswa masih menunggak';
+  document.getElementById('d-total-sis').textContent=students.length;
+  setTimeout(()=>{
+    document.getElementById('d-prog-p').style.width=pct.toFixed(1)+'%';
+    document.getElementById('d-prog-s').style.width=pct.toFixed(1)+'%';
+  },120);
+
+  updateBadges();
+  renderWeeklyChart();
+  renderDonutChart();
+  renderTopDebtors();
+}
+
+function animVal(id, val, isCur){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const dur=900, start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    const v=Math.round(val*e);
+    el.textContent=isCur?'Rp'+v.toLocaleString('id-ID'):v;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderWeeklyChart(){
+  const weekly=getWeekly();
+  const ctx=document.getElementById('cWeekly').getContext('2d');
+  if(cW){cW.destroy();}
+  cW=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Minggu 1','Minggu 2','Minggu 3','Minggu 4','Minggu 5','Minggu 6','Minggu 7','Minggu 8'],
+      datasets:[{
+        label:'Pemasukan',data:weekly,
+        backgroundColor:weekly.map((_,i)=>`hsla(${255+i*12},72%,68%,0.75)`),
+        borderColor:weekly.map((_,i)=>`hsla(${255+i*12},72%,68%,1)`),
+        borderWidth:1,borderRadius:7,borderSkipped:false,
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Rp'+c.raw.toLocaleString('id-ID')}}},
+      scales:{
+        x:{ticks:{color:'#475569',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#475569',font:{size:11},callback:v=>'Rp'+(v/1000)+'rb'},grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:true}
+      }
+    }
+  });
+}
+
+function renderDonutChart(){
+  const {l,sb,bl}=getStatusCounts();
+  const ctx=document.getElementById('cDonut').getContext('2d');
+  if(cD){cD.destroy();}
+  cD=new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:['Lunas','Bayar Sebagian','Belum Bayar'],
+      datasets:[{
+        data:[l,sb,bl],
+        backgroundColor:['rgba(16,185,129,0.82)','rgba(245,158,11,0.82)','rgba(239,68,68,0.75)'],
+        borderColor:['#10b981','#f59e0b','#ef4444'],borderWidth:1,
+      }]
+    },
+    options:{responsive:true,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.raw+' entri'}}}}
+  });
+  const tot=l+sb+bl;
+  document.getElementById('donutLeg').innerHTML=[
+    {lbl:'✅ Lunas',val:l,clr:'var(--success)'},
+    {lbl:'💰 Bayar Sebagian',val:sb,clr:'var(--warning)'},
+    {lbl:'⏳ Belum Bayar',val:bl,clr:'var(--danger)'},
+  ].map(x=>`<div style="display:flex;justify-content:space-between;align-items:center"><span style="color:${x.clr};font-weight:600">${x.lbl}</span><span style="color:var(--text-muted)">${x.val} (${(x.val/tot*100).toFixed(1)}%)</span></div>`).join('');
+}
+
+function renderTopDebtors(){
+  const top=students.filter(s=>stu_debt(s)>0).sort((a,b)=>stu_debt(b)-stu_debt(a)).slice(0,5);
+  const maxD=top.length?stu_debt(top[0]):1;
+  const rc=['#ef4444','#f97316','#f59e0b','#84cc16','#06b6d4'];
+  document.getElementById('topDebtors').innerHTML=top.length?top.map((s,i)=>{
+    const d=stu_debt(s);
+    return`<div class="debtor-row">
+      <div class="debtor-rank" style="background:${rc[i]}18;color:${rc[i]}">${i+1}</div>
+      <div class="debtor-prog">
+        <div class="debtor-row-top">
+          <span class="debtor-nm">${s.name}</span>
+          <span class="debtor-amt" style="color:${rc[i]}">Rp${d.toLocaleString('id-ID')}</span>
+        </div>
+        <div class="prog-bar"><div style="height:100%;width:${(d/maxD*100).toFixed(0)}%;background:${rc[i]};border-radius:3px;transition:width 0.9s ease"></div></div>
+      </div>
+    </div>`;
+  }).join(''):`<div class="empty-st"><i class="fas fa-circle-check" style="color:var(--success)"></i><p style="color:var(--success);font-weight:700">Semua siswa lunas! 🎉</p></div>`;
+}
+
+// ──────── DATA TABLE ────────
+function renderData(){
+  const srch=(document.getElementById('srchData')?.value||'').toLowerCase();
+  const flt=document.getElementById('fltData')?.value||'';
+  let filtered=students.filter(s=>{
+    const ms=s.name.toLowerCase().includes(srch);
+    const d=stu_debt(s);
+    const mf=!flt||(flt==='lunas'&&d===0)||(flt==='menunggak'&&d>0);
+    return ms&&mf;
+  });
+  const body=document.getElementById('tBody');
+  body.innerHTML=filtered.map(s=>{
+    const tot=stu_total(s),d=stu_debt(s);
+    const col=ava_color(s),ini=ava_init(s);
+    return`<tr>
+      <td style="color:var(--text-dim);font-weight:700">${students.indexOf(s)+1}</td>
+      <td><div class="stu-cell"><div class="stu-ava" style="background:${col}22;color:${col}">${ini}</div><span style="font-weight:700">${s.name}</span></div></td>
+      ${s.weeks.map((w,wi)=>`<td style="text-align:center"><span class="bw bw-${w}" onclick="togglePay(${s.id},${wi})" title="Klik untuk ubah status Minggu ${wi+1}">${w==='lunas'?'✅':w==='sebagian'?'💰 5rb':'⏳'}</span></td>`).join('')}
+      <td class="val-bayar">Rp${tot.toLocaleString('id-ID')}</td>
+      <td class="val-debt ${d===0?'zero':'nonzero'}">Rp${d.toLocaleString('id-ID')}</td>
+      <td>${d===0?'<span class="pill-lunas">✅ Lunas</span>':'<span class="pill-menunggak">⏳ Menunggak</span>'}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tblInfo').textContent=`Menampilkan ${filtered.length} dari ${students.length} siswa`;
+  const{pay,debt,lunas}=getTotals();
+  document.getElementById('s2-p').textContent='Rp'+pay.toLocaleString('id-ID');
+  document.getElementById('s2-t').textContent='Rp'+debt.toLocaleString('id-ID');
+  document.getElementById('s2-l').textContent=lunas+' siswa';
+}
+
+function togglePay(id,wi){
+  const s=students.find(x=>x.id===id);
+  if(!s)return;
+  const cyc=['lunas','sebagian','belum'];
+  s.weeks[wi]=cyc[(cyc.indexOf(s.weeks[wi])+1)%3];
+  save();
+  renderData();
+  updateBadges();
+  const lb={lunas:'Lunas ✅',sebagian:'Bayar Sebagian 💰',belum:'Belum Bayar ⏳'};
+  toast(`${s.name} — M${wi+1}: ${lb[s.weeks[wi]]}`, 'info');
+}
+
+// ──────── NOTIFIKASI ────────
+function renderNotif(){
+  const debtors=students.filter(s=>stu_debt(s)>0).sort((a,b)=>stu_debt(b)-stu_debt(a));
+  document.getElementById('nCount').textContent=debtors.length+' siswa menunggak';
+  document.getElementById('nList').innerHTML=debtors.length?debtors.map(s=>{
+    const d=stu_debt(s),col=ava_color(s),ini=ava_init(s);
+    const belumWks=s.weeks.map((w,i)=>w==='belum'?i:-1).filter(i=>i>=0);
+    const sebWks=s.weeks.map((w,i)=>w==='sebagian'?i:-1).filter(i=>i>=0);
+    return`<div class="notif-item">
+      <div class="notif-ava" style="background:${col}22;color:${col}">${ini}</div>
+      <div class="notif-info">
+        <div class="notif-nm">${s.name}</div>
+        <div class="notif-weeks">
+          ${belumWks.map(i=>`<span class="nw-chip nw-belum">⏳ M${i+1}</span>`).join('')}
+          ${sebWks.map(i=>`<span class="nw-chip nw-sebagian">💰 M${i+1}</span>`).join('')}
+        </div>
+      </div>
+      <div class="notif-amt">−Rp${d.toLocaleString('id-ID')}</div>
+    </div>`;
+  }).join(''):`<div class="empty-st"><i class="fas fa-circle-check" style="color:var(--success)"></i><p style="color:var(--success);font-weight:800;font-size:16px">Semua siswa lunas! 🎉</p><p style="font-size:13px;margin-top:6px">Tidak ada tunggakan.</p></div>`;
+}
+
+// ──────── RIWAYAT ────────
+function renderRiwayat(){
+  const weekly=getWeekly();
+  const total=students.length*WFEE;
+  const body=document.getElementById('rwBody');
+  body.innerHTML=weekly.map((inc,wi)=>{
+    const l=students.filter(s=>s.weeks[wi]==='lunas').length;
+    const sb=students.filter(s=>s.weeks[wi]==='sebagian').length;
+    const bl=students.filter(s=>s.weeks[wi]==='belum').length;
+    const pct=(inc/total*100).toFixed(0);
+    return`<tr>
+      <td style="font-weight:700">Minggu ${wi+1}</td>
+      <td class="val-bayar">Rp${inc.toLocaleString('id-ID')}</td>
+      <td style="color:var(--success);font-weight:700">${l}</td>
+      <td style="color:var(--warning);font-weight:700">${sb}</td>
+      <td style="color:var(--danger);font-weight:700">${bl}</td>
+      <td><span style="font-weight:700;color:${+pct>=80?'var(--success)':+pct>=50?'var(--warning)':'var(--danger)'}">${pct}%</span></td>
+    </tr>`;
+  }).join('');
+  const totPay=getTotals().pay;
+  document.getElementById('rwFoot').innerHTML=`<span>Total 8 Minggu</span><span style="font-weight:800;color:var(--success)">Rp${totPay.toLocaleString('id-ID')}</span>`;
+
+  const ctx=document.getElementById('cLine').getContext('2d');
+  if(cL){cL.destroy();}
+  let cum=0;
+  const cumData=weekly.map(w=>{cum+=w;return cum;});
+  cL=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:Array.from({length:8},(_,i)=>'M'+(i+1)),
+      datasets:[
+        {label:'Per Minggu',data:weekly,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,0.1)',borderWidth:2,fill:true,tension:0.4,pointBackgroundColor:'#7c3aed',pointRadius:5,pointHoverRadius:7},
+        {label:'Kumulatif',data:cumData,borderColor:'#06b6d4',backgroundColor:'transparent',borderWidth:2,fill:false,tension:0.4,pointBackgroundColor:'#06b6d4',pointRadius:5,pointHoverRadius:7,borderDash:[6,4]},
+      ]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+': Rp'+c.raw.toLocaleString('id-ID')}}},
+      scales:{
+        x:{ticks:{color:'#475569',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#475569',font:{size:11},callback:v=>'Rp'+(v/1000)+'rb'},grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:true}
+      }
+    }
+  });
+}
+
+// ──────── KELOLA ────────
+function renderKelola(){
+  const srch=(document.getElementById('srchKelola')?.value||'').toLowerCase();
+  const filtered=students.filter(s=>s.name.toLowerCase().includes(srch));
+  document.getElementById('kCount').textContent=students.length;
+  const body=document.getElementById('kBody');
+  body.innerHTML=filtered.map(s=>{
+    const tot=stu_total(s),d=stu_debt(s);
+    const pct=(tot/(NWEEKS*WFEE)*100).toFixed(0);
+    const col=ava_color(s),ini=ava_init(s);
+    return`<tr>
+      <td style="color:var(--text-dim);font-weight:700">${students.indexOf(s)+1}</td>
+      <td><div class="stu-cell"><div class="stu-ava" style="background:${col}22;color:${col}">${ini}</div><span style="font-weight:700">${s.name}</span></div></td>
+      <td class="val-bayar">Rp${tot.toLocaleString('id-ID')}</td>
+      <td class="val-debt ${d===0?'zero':'nonzero'}">Rp${d.toLocaleString('id-ID')}</td>
+      <td style="width:130px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="prog-bar" style="flex:1;margin:0"><div style="height:100%;width:${pct}%;background:${d===0?'var(--success)':'var(--primary)'};border-radius:3px"></div></div>
+          <span style="font-size:11px;color:var(--text-dim);width:28px;text-align:right">${pct}%</span>
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-ghost btn-xs" onclick="openEdit(${s.id})"><i class="fas fa-pen"></i> Edit</button>
+          ${role==='admin'?`<button class="btn btn-danger-s btn-xs" onclick="openDel(${s.id})"><i class="fas fa-trash"></i></button>`:''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ──────── MODALS ────────
+function openAdd(){document.getElementById('addName').value='';document.getElementById('mAdd').classList.add('show');setTimeout(()=>document.getElementById('addName').focus(),80);}
+function openEdit(id){
+  const s=students.find(x=>x.id===id);if(!s)return;
+  document.getElementById('editId').value=id;
+  document.getElementById('editName').value=s.name;
+  document.getElementById('editWGrid').innerHTML=s.weeks.map((w,wi)=>`<div class="ewc"><div style="font-size:10px;color:var(--text-dim);margin-bottom:7px;font-weight:700">Minggu ${wi+1}</div><select id="ew${wi}"><option value="lunas" ${w==='lunas'?'selected':''}>✅ Lunas</option><option value="sebagian" ${w==='sebagian'?'selected':''}>💰 Sebagian</option><option value="belum" ${w==='belum'?'selected':''}>⏳ Belum</option></select></div>`).join('');
+  document.getElementById('mEdit').classList.add('show');
+}
+function openDel(id){
+  const s=students.find(x=>x.id===id);if(!s)return;
+  document.getElementById('delId').value=id;
+  document.getElementById('delName').textContent=s.name;
+  document.getElementById('mDel').classList.add('show');
+}
+function closeM(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.modal-ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+
+function addStu(){
+  const name=document.getElementById('addName').value.trim();
+  if(!name){toast('Nama tidak boleh kosong!','error');return;}
+  const newId=Math.max(0,...students.map(s=>s.id))+1;
+  students.push({id:newId,name,weeks:Array(NWEEKS).fill('belum')});
+  save();closeM('mAdd');renderKelola();updateBadges();
+  toast(`Siswa "${name}" berhasil ditambahkan! ✅`,'success');
+}
+
+function saveEdit(){
+  const id=+document.getElementById('editId').value;
+  const name=document.getElementById('editName').value.trim();
+  if(!name){toast('Nama tidak boleh kosong!','error');return;}
+  const s=students.find(x=>x.id===id);if(!s)return;
+  s.name=name;
+  s.weeks=Array.from({length:NWEEKS},(_,wi)=>document.getElementById('ew'+wi).value);
+  save();closeM('mEdit');renderKelola();updateBadges();
+  toast('Data siswa berhasil diperbarui! ✅','success');
+}
+
+function confirmDel(){
+  const id=+document.getElementById('delId').value;
+  const s=students.find(x=>x.id===id);
+  const nm=s?s.name:'';
+  students=students.filter(x=>x.id!==id);
+  save();closeM('mDel');renderKelola();updateBadges();
+  toast(`Siswa "${nm}" telah dihapus.`,'info');
+}
+
+// ──────── UTILS ────────
+function updateBadges(){
+  const n=students.filter(s=>stu_debt(s)>0).length;
+  document.getElementById('navBadge').textContent=n;
+  document.getElementById('hDot').textContent=n;
+}
+
+function save(){localStorage.setItem('sikas_v2',JSON.stringify(students));}
+
+function exportCSV(){
+  const hdr=['No','Nama','M1','M2','M3','M4','M5','M6','M7','M8','Total Bayar','Tunggakan'];
+  const rows=students.map((s,i)=>[i+1,'"'+s.name+'"',...s.weeks.map(w=>w==='lunas'?'Lunas (10000)':w==='sebagian'?'Sebagian (5000)':'Belum (0)'),stu_total(s),stu_debt(s)]);
+  const csv=[hdr,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='kas_xi_rpl2_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  toast('Data berhasil diexport sebagai CSV! 📄','success');
+}
+
+function printPage(){
+  showView('data');
+  setTimeout(()=>window.print(),300);
+  toast('Membuka dialog cetak...','info');
+}
+
+// ──────── TOAST ────────
+function toast(msg,type='info'){
+  const icoMap={success:'fa-circle-check ti-s',error:'fa-circle-xmark ti-e',info:'fa-circle-info ti-i',warning:'fa-triangle-exclamation ti-w'};
+  const c=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className=`toast t-${type}`;
+  el.innerHTML=`<i class="fas ${icoMap[type]}"></i><span>${msg}</span>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.animation='toastOut 0.3s ease forwards';setTimeout(()=>el.remove(),300);},3200);
+}
+</script>
+</body>
+</html>
